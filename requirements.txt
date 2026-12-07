@@ -1,0 +1,9 @@
+# Tested versions (from the run manifest); newer minor versions generally work.
+numpy==2.4.6
+scipy==1.16.3
+scikit-learn==1.6.1
+pennylane==0.45.1
+wfdb>=4.1
+matplotlib>=3.8
+# optional: only needed to measure the reference CNN/LSTM edge cost
+# torch>=2.2

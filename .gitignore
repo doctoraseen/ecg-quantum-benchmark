@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# large raw data and bulky run artefacts (regenerate locally)
+*.npz
+WFDBRecords/
+*.pt
+.DS_Store

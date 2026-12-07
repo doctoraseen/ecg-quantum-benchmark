@@ -1,0 +1,37 @@
+{
+  "_note": "REAL clean-v3c run, fixed 3000-subset, fixed 600-test, 5 seeds. Use these numbers only.",
+  "versions": {"numpy": "2.4.6", "sklearn": "1.6.1", "pennylane": "0.45.1", "scipy": "1.16.3", "python": "3.13.18"},
+  "subset": 3000, "seeds": 5, "majority_rate": 37.4, "test_n": 600,
+  "quantum_config": {"VQC": [0.03, 2], "QCNN": [0.01, 2]}, "QSVM_support_vectors": 659,
+  "models": {
+    "HR-rule":   {"acc": 73.5, "sd": 0.0,  "ci": [70.0, 76.8], "f1": 0.660, "auc": 0.888, "params": 7,   "group": "rule",           "det": true,  "per_seed": [73.5]},
+    "LogReg":    {"acc": 87.3, "sd": 0.0,  "ci": [84.7, 90.0], "f1": 0.867, "auc": 0.952, "params": 52,  "group": "classical",      "det": true,  "per_seed": [87.33]},
+    "LinearSVM": {"acc": 87.0, "sd": 0.0,  "ci": [84.2, 89.7], "f1": 0.862, "auc": 0.950, "params": 52,  "group": "classical",      "det": true,  "per_seed": [87.0]},
+    "MLP~55p":   {"acc": 68.4, "sd": 12.4, "ci": [61.8, 69.8], "f1": 0.628, "auc": 0.873, "params": 55,  "group": "classical",      "det": false, "per_seed": [73.67, 75.33, 81.33, 45.67, 66.0]},
+    "MLP~38p":   {"acc": 44.2, "sd": 9.6,  "ci": [38.7, 46.5], "f1": 0.294, "auc": 0.847, "params": 38,  "group": "classical",      "det": false, "per_seed": [58.5, 51.33, 36.0, 32.5, 42.5]},
+    "GradBoost": {"acc": 91.3, "sd": 0.0,  "ci": [89.0, 93.7], "f1": 0.906, "auc": 0.980, "params": null,"group": "classical",      "det": true,  "per_seed": [91.33]},
+    "RandForest":{"acc": 91.8, "sd": 0.1,  "ci": [89.5, 94.0], "f1": 0.913, "auc": 0.985, "params": null,"group": "classical",      "det": false, "per_seed": [92.0, 91.67, 91.83, 92.0, 91.67]},
+    "VQC":       {"acc": 73.3, "sd": 1.3,  "ci": [69.0, 76.2], "f1": 0.706, "auc": 0.905, "params": 52,  "group": "quantum",        "det": false, "per_seed": [71.5, 72.67, 72.67, 75.0, 74.5]},
+    "QCNN":      {"acc": 43.4, "sd": 0.8,  "ci": [39.2, 47.2], "f1": 0.409, "auc": 0.756, "params": 24,  "group": "quantum",        "det": false, "per_seed": [42.83, 44.5, 42.33, 44.33, 43.17]},
+    "QSVM":      {"acc": 73.0, "sd": 0.0,  "ci": [69.3, 76.5], "f1": 0.722, "auc": null,  "params": null,"group": "quantum-kernel", "det": true,  "per_seed": [73.0]}
+  },
+  "mcnemar": {
+    "LogReg_vs_VQC":   {"b": 100, "c": 12, "p": 1.93e-18},
+    "MLP55_vs_QCNN":   {"b": 195, "c": 58, "p": 1.66e-18},
+    "LogReg_vs_QSVM":  {"b": 90,  "c": 4,  "p": 3.22e-22},
+    "GradBoost_vs_VQC":{"b": 122, "c": 10, "p": 1.25e-25}
+  },
+  "confusion_headline": {
+    "_rows_true": ["AFIB", "GSVT", "SB", "SR"],
+    "HR-rule":   [[20,62,5,46],[1,109,1,0],[1,8,197,18],[12,4,1,115]],
+    "LogReg":    [[110,7,6,10],[9,101,1,0],[18,0,205,1],[12,6,6,108]],
+    "LinearSVM": [[106,7,7,13],[12,98,1,0],[14,0,210,0],[11,3,10,108]],
+    "MLP~55p":   [[91,10,29,3],[11,91,1,8],[31,3,190,0],[14,42,52,24]],
+    "MLP~38p":   [[71,0,62,0],[3,0,108,0],[34,6,184,0],[6,2,124,0]],
+    "GradBoost": [[118,6,5,4],[9,101,1,0],[6,0,216,2],[12,3,4,113]],
+    "RandForest":[[121,4,5,3],[9,101,1,0],[8,0,216,0],[11,3,5,113]],
+    "VQC":       [[87,23,11,12],[8,91,2,10],[18,0,203,3],[12,12,53,55]],
+    "QCNN":      [[116,5,9,3],[14,81,11,5],[37,104,43,40],[20,86,7,19]],
+    "QSVM":      [[103,10,17,3],[8,82,2,19],[30,0,177,17],[10,9,37,76]]
+  }
+}

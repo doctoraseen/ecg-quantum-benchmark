@@ -1,0 +1,17 @@
+{
+  "models": {
+    "CNN": {"params": 28852, "acc": 95.72823587075368, "acc_std": 0.3605925039089891,
+            "acc_per_seed": [96.05, 95.34, 95.79], "macro_f1": 0.9526414114177277,
+            "ci95_test": [95.63, 96.43], "serialized_bytes": 129240, "serialized_kb": 126.2,
+            "latency_ms": 0.568, "latency_p90_ms": 0.679},
+    "LSTM": {"params": 139780, "acc": 94.83467179429175, "acc_std": 0.26292355120628796,
+             "acc_per_seed": [94.54, 95.03, 94.93], "macro_f1": 0.9423376901261116,
+             "ci95_test": [94.07, 94.99], "serialized_bytes": 566765, "serialized_kb": 553.5,
+             "latency_ms": 13.315, "latency_p90_ms": 15.245}
+  },
+  "manifest": {"version": "cnnlstm-v1", "utc": "2026-12-06T17:25:34.793634Z",
+               "platform": "Linux-6.6.159+-x86_64-with-glibc2.39", "device": "cuda",
+               "torch": "2.14.1+cu130", "numpy": "2.4.6", "python": "3.13.16",
+               "seeds": 3, "test_size": 0.2, "val_size": 0.15, "target_len": 1000,
+               "split": "fixed stratified, logged in dl_split_ids.json"}
+}
